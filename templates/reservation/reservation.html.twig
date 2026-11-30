@@ -6,7 +6,7 @@
     <h1>Mes réservations</h1>
 
     {% if reservations is empty %}
-        <p>Vous n'avez pas encore de réservation.</p>
+        <p style="margin-left: 20px">Vous n'avez pas encore de réservation.</p>
     {% else %}
         <ul>
             {% for reservation in reservations %}
@@ -15,14 +15,19 @@
                     — {{ reservation.soiree.jeu.titre }}
                     — soirée du {{ reservation.soiree.dateSoiree|date('d/m/Y') }}
                     — réservée le {{ reservation.dateReservation|date('d/m/Y') }}
-                    <form action="{{ path('app_reservation_annuler', { id: reservation.id }) }}" method="post">
+                    <form action="{{ path('app_reservation_annuler', { id: reservation.id }) }}" method="post" style="display:inline">
                         <input type="hidden" name="_token" value="{{ csrf_token('annuler_reservation_' ~ reservation.id) }}">
-                        <button type="submit">Annuler la réservation</button>
+                        <button type="submit" style="padding:5px; cursor:pointer">
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle; margin-right:4px; color: red">
+                                <path d="M2.5 4h11M6 4V2.5h4V4m2.5 0-.6 9H4.1l-.6-9M6.5 6.5v4M9.5 6.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Annuler la réservation
+                        </button>
                     </form>
                 </li>
             {% endfor %}
         </ul>
     {% endif %}
 
-    <a href="{{ path('app_soirees') }}">Voir les soirées</a>
+    <a href="{{ path('app_soirees') }}" style="margin-left: 20px">Voir les soirées</a>
 {% endblock %}

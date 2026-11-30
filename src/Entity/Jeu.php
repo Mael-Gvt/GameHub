@@ -68,6 +68,11 @@ class Jeu
         return $this;
     }
 
+    public function __toString(): string
+    {
+        return $this->titre ?? '';
+    }
+
     public function getDescription(): ?string
     {
         return $this->description;

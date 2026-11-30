@@ -57,6 +57,11 @@ class Soiree
         return $this;
     }
 
+    public function __toString(): string
+    {
+        return $this->nom ?? '';
+    }
+
     public function getDateSoiree(): ?\DateTimeImmutable
     {
         return $this->dateSoiree;

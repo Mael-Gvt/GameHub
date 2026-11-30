@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Jeu;
 use App\Entity\Soiree;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
@@ -18,7 +19,13 @@ class SoireeCrudController extends AbstractCrudController
         return Soiree::class;
     }
 
-    
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInPlural('Soirées')
+            ->setPageTitle(Crud::PAGE_INDEX, 'La liste des soirées :');
+    }
+
     public function configureFields(string $pageName): iterable
     {
         return [
