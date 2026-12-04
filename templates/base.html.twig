@@ -4,8 +4,8 @@
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Revalia&family=Righteous&display=swap" rel="stylesheet">      
-        {% block stylesheets %}
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Chicle&display=swap" rel="stylesheet">        {% block stylesheets %}
         {% endblock %}
 
         {% block javascripts %}
@@ -21,12 +21,16 @@
     </head>
     <body>
         <header class="site-header">
-            <nav class="site-navigation" aria-label="Navigation principale">
+            <img src="{{ asset('images/logo_GameHub.png') }}" alt="Logo" class="logo" style="width: 60px; height: auto; margin-left: 20px; border-radius: 100px">
+            <nav class="site-navigation" aria-label="Navigation principale" style="padding-right: 25px; gap: 50px">
                 <a class="nav-button" href="{{ path('app_soirees') }}">Soirées</a>
                 <a class="nav-button" href="{{ path('app_jeux') }}">Jeux</a>
                 {% if is_granted('ROLE_USER') %}
                     <a class="nav-button" href="{{ path('app_reservation_index') }}">Réservations</a>
-                    <a class="nav-button" href="{{ path('app_logout') }}">Se déconnecter</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a class="nav-button" href="{{ path('admin') }}">Dashboard Admin</a>
+                    {% endif %}
+                    <a class="nav-button" href="{{ path('app_logout') }}">Se déconnecter ➜]</a>
                 {% else %}
                     <a class="nav-button" href="{{ path('app_login') }}">Se connecter</a>
                 {% endif %}
@@ -45,7 +49,19 @@
             </div>
         {% endfor %}
         
-        {% block body %}
-        {% endblock %}
+        <main class="site-main">
+            {% block body %}
+            {% endblock %}
+        </main>
+
+        <footer class="site-footer" style="margin-top: 100px">
+            <p>&copy; {{ "now"|date('Y') }} GameHub</p>
+            <nav aria-label="Liens du pied de page">
+                <a href="{{ path('app_soirees') }}">Accueil</a>
+                <a href="{{ path('app_jeux') }}">Jeux</a>
+                <a href="#">À propos</a>
+                <a href="#">Contact</a>
+            </nav>
+        </footer>
     </body>
 </html>
